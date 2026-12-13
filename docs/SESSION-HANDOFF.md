@@ -101,4 +101,4 @@
 
 ### Local workspace
 
-Checkout is **`C:\dev\bandpromo`**. Never wipe `data/` / `media/` / `log/` / `backups/` here.
+Never wipe `data/` / `media/` / `log/` / `backups/` here.

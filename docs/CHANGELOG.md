@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13T14:12+01:00 — v0.8.103 build 637 — Keep publication and transfer files separate
+
+- Documented publication boundaries, generalised checkout paths and excluded local transfer metadata from Git.
+
 All notable changes to this project will be documented in this file.
 
 Entries use `## <ISO date/time> — <version> build <number> — <summary>`, newest first.
@@ -3046,7 +3050,7 @@ Version evidence: recording commit `00fa60302549`; deployment date is not inferr
 
 Version evidence: recording commit `00fa60302549`; deployment date is not inferred.
 
-- Docs: FEATURES lists Lyrics ↔ Notes (shipped) and timed/synced cues under Planned; retire present-tense “Google Drive working copy” — local checkout is `C:\dev\bandpromo` with in-tree `.git`.
+- Docs: FEATURES lists Lyrics ↔ Notes (shipped) and timed/synced cues under Planned; retire present-tense “Google Drive working copy” — document a standard checkout with in-tree `.git`.
 
 ## 2026-08-31T21:10 (offset unknown) — v0.8.37 build 441 — Historical changes
 

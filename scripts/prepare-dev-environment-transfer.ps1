@@ -13,7 +13,7 @@
 
 .PARAMETER DestinationRoot
   Folder that will receive the bundle (created if missing).
-  Default: C:\dev\bandpromo-env-transfer
+  Defaults to a bandpromo-env-transfer folder beside the checkout.
 
 .PARAMETER SkipMedia
   Omit media/ (saves ~20+ GB). Only for code+catalogue-only moves; player
@@ -23,10 +23,10 @@
   Omit dist/ rebuildable ZIPs.
 
 .PARAMETER IncludeConflictWorktrees
-  Also copy C:\dev\bandpromo-conflict-PR* sibling worktrees if present.
+  Also copy bandpromo-conflict-PR* sibling worktrees if present.
 #>
 param(
-    [string]$DestinationRoot = 'C:\dev\bandpromo-env-transfer',
+    [string]$DestinationRoot,
     [switch]$SkipMedia,
     [switch]$SkipDist,
     [switch]$IncludeConflictWorktrees,
@@ -38,6 +38,10 @@ $ErrorActionPreference = 'Stop'
 $SourceRoot = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path -LiteralPath (Join-Path $SourceRoot 'VERSION'))) {
     throw "Source root does not look like bandPromo: $SourceRoot"
+}
+
+if (-not $DestinationRoot) {
+    $DestinationRoot = Join-Path (Split-Path -Parent $SourceRoot) 'bandpromo-env-transfer'
 }
 
 $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm'

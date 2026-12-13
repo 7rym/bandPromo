@@ -109,3 +109,8 @@ play/playlist-validation.json
 /temp/*
 !/temp/.gitkeep
 !/temp/.htaccess
+
+# Private metadata generated when transferring a development checkout
+/MANIFEST.txt
+/NEW-AGENT-HANDOFF.md
+/VERIFY-ON-NEW-MACHINE.ps1

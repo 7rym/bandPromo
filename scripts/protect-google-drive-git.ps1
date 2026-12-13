@@ -3,7 +3,7 @@ param(
 )
 
 # Legacy helper: only needed if this clone still lives under a Google Drive sync folder.
-# Normal checkout is C:\dev\bandpromo with .git in-tree — do not run this unless Drive sync is back.
+# Use this helper only for a checkout inside a synced folder.
 
 $ErrorActionPreference = "Stop"
 

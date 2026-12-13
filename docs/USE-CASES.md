@@ -4,7 +4,7 @@ Real-life personas for closed-beta feedback during development. Not marketing co
 
 Companion rules: [PLATFORM-MODEL.md](PLATFORM-MODEL.md). Shipped vs planned: [FEATURES.md](FEATURES.md), [ROADMAP.md](ROADMAP.md) → Beta tester expectations.
 
-**Active closed-beta fleet (2026-08-31):** three remote installs on **v0.8.36 build 438** — one per persona below. This local working copy (`C:\dev\bandpromo`) is **never** a wipeable test install. Fresh installs always use **https://bandpromo.site**.
+**Active closed-beta fleet (2026-08-31):** three remote installs on **v0.8.36 build 438** — one per persona below. A developer’s working copy is **never** a wipeable test install. Fresh installs always use **https://bandpromo.site**.
 
 | Persona | Host | Operator type | Stresses |
 |---------|------|---------------|----------|

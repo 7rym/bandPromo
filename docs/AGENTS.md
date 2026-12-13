@@ -1,5 +1,7 @@
 # AI Coding Agent Instructions for bandPromo
 
+Keep public source, documentation, examples and release packages portable. Use fictional examples or configuration parameters. Keep private deployment notes, hostnames, network addresses, workstation paths and credentials outside the public repository.
+
 Welcome to the bandPromo codebase! This file provides essential guidance for AI coding agents to be productive and safe when working in this repository. It summarizes key conventions, build/test commands, and project-specific practices. For details, always refer to the linked documentation files.
 
 
@@ -28,7 +30,7 @@ Welcome to the bandPromo codebase! This file provides essential guidance for AI 
 - Keep local-only files out of git (for example web-config.json, data files, .env, icons, manifests).
 - **Never destroy this working copy’s runtime.** `data/` (including `data/analytics/`), `media/`, `log/` (analytics and admin-audit test data), `backups/`, `web-config.json`, and `data/terces` are operator data. “Try a fresh install”, SESSION-HANDOFF, or “clean host” do **not** authorize deleting them here. Remote test fleet: **bandpromo.site** (Vanilla — always the fresh-install host), **Spandexual Tension** (spandexualtension.com), **HITZ** (hitz.no). **Twisted Chronicles** is paused until v0.9 reinstall. The user must name those exact paths in the same message before any rmtree/delete. Same bar as secrets: stop and ask.
 - **desktop.ini files:** Windows may create these metadata files in folders (historically also via Google Drive sync). They are **not** tracked by git (see `.gitignore`). Never try to add them to git; they can corrupt `.git/refs/` if committed. If you accidentally commit one, remove it immediately.
-- **Local workspace:** the operator checkout lives at a normal path (currently `C:\dev\bandpromo`) with `.git` in-tree. The old Google Drive sync layout is retired; `scripts/protect-google-drive-git.ps1` remains only for any leftover Drive-synced clones.
+- **Local workspace:** use a checkout with `.git` in-tree; `scripts/protect-google-drive-git.ps1` remains only for any leftover Drive-synced clones.
 - Use UTF-8 encoding for all tracked repository files and generated logs/artifacts committed to git.
 - **UTF-8 runtime:** process stdio and subprocess pipes must be UTF-8 (with `errors='replace'`). Publish/Repair preflight must detect non-UTF-8 host locales (e.g. HITZ `ANSI_X3.4-1968`), reconfigure via `scripts/stdio_utf8.py` when possible, and keep conversion fallbacks — never crash mid-job on ellipsis or non-ASCII paths. See `.cursor/rules/utf8-line-endings.mdc`.
 - **Centralized logging:** prefer one shared logger per subsystem over ad-hoc `print` / `file_put_contents` into operator logs. **Logs may be verbose; UI stays brief** (title/count/body — detail in Activity). Site health Activity is owned solely by `scripts/site_health/log.py` (PHP launches/reads only). See `.cursor/rules/centralized-logging.mdc`.
